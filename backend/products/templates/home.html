@@ -1,0 +1,12 @@
+<ul>
+{% for p in products %}
+  <li>
+    <a href="/product/{{ p.id }}/">{{ p.name }} - {{ p.price }}</a>
+
+    {% if user.is_staff %}
+      | <a href="/edit/{{ p.id }}/">Edit</a>
+      | <a href="/delete/{{ p.id }}/">Delete</a>
+    {% endif %}
+  </li>
+{% endfor %}
+</ul>
